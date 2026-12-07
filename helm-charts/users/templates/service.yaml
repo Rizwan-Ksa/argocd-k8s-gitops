@@ -7,5 +7,5 @@ spec:
   selector:
     app: {{.Release.Name}}
   ports:
-      port: {{.Values.service.port}}
+    - port: {{ .Values.service.port }}
       targetPort: http
