@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: users-dev
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dev
+  source:
+    repoURL: https://github.com/Rizwan-Ksa/argocd-k8s-gitops
+    targetRevision: main
+    path: helm-charts/users
+    helm:
+      parameters:
+        - name: image.repository
+          value: myapp
+        - name: image.tag
+          value: 0.1.0
+        - name: replicaCount
+          value: "1"
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
