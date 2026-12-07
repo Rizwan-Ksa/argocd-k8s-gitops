@@ -25,7 +25,11 @@ spec:
             httpGet:
               path: {{.Values.probePath}}
               port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
           readinessProbe:
             httpGet:
               path: {{.Values.probePath}}
               port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
