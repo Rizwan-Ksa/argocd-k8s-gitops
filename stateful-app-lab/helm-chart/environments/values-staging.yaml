@@ -1,0 +1,14 @@
+replicaCount: 2
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 256Mi
+  limits:
+    cpu: 1000m
+    memory: 512Mi
+
+database:
+  host: postgres.default.svc.cluster.local
+  port: 5432
+  existingSecret: postgres-secret

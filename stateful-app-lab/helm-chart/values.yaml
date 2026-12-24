@@ -1,0 +1,26 @@
+
+replicaCount: 2
+
+image:
+  repository: dev-app
+  tag: "1.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 3000
+
+containerPort: 3000
+
+database:
+  host: postgres
+  port: 5432
+  existingSecret: postgres-secret
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi

@@ -17,7 +17,7 @@ spec:
     helm:
       parameters:
         - name: image.repository
-          value: myapp
+          value: <account-id>.dkr.ecr.<region>.amazonaws.com/users
         - name: image.tag
           value: 0.1.0
         - name: replicaCount
